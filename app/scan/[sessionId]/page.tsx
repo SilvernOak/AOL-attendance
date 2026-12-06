@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Scanner } from '@yudiel/react-qr-scanner';
 
@@ -10,7 +10,7 @@ type Feedback = {
   message: string;
 };
 
-export default function ScanPage() {
+function ScannerView() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const [paused, setPaused] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -37,7 +37,6 @@ export default function ScanPage() {
       setFeedback({ status: 'error', message: 'Network error. Try again.' });
     }
 
-    // Automatically resume scanning after 2 seconds
     setTimeout(() => setPaused(false), 2000);
   }
 
@@ -49,7 +48,7 @@ export default function ScanPage() {
 
   return (
     <main className="min-h-screen bg-gray-950 text-white flex flex-col items-center p-6 gap-6">
-      <h1 className="text-xl font-bold">Class Check-In Scanner</h1>
+      <h1 className="text-xl font-bold">Session Check-In Scanner</h1>
 
       <div className="w-full max-w-sm overflow-hidden rounded-2xl border-2 border-gray-700">
         <Scanner
@@ -71,5 +70,13 @@ export default function ScanPage() {
         {paused ? 'Processing scan...' : 'Point camera at attendee QR pass'}
       </p>
     </main>
+  );
+}
+
+export default function ScanPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 text-gray-400 flex items-center justify-center p-6">Loading scanner...</div>}>
+      <ScannerView />
+    </Suspense>
   );
 }

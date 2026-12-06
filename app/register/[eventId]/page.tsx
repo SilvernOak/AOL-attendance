@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useParams } from 'next/navigation';
 
-export default function RegisterPage() {
+function RegisterForm() {
   const { eventId } = useParams<{ eventId: string }>();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -39,7 +39,7 @@ export default function RegisterPage() {
         <div className="bg-white p-8 rounded-2xl shadow-md max-w-sm w-full text-center space-y-4">
           <h1 className="text-2xl font-bold text-gray-900">You&apos;re Registered!</h1>
           <p className="text-sm text-gray-600">
-            Save or screenshot this pass, <strong>{pass.fullName}</strong>. Show it at every class.
+            Save or screenshot this pass, <strong>{pass.fullName}</strong>. Show it at every session.
           </p>
           <img src={pass.qrDataUrl} alt="Your attendance QR pass" className="mx-auto border rounded-lg" />
           <a
@@ -83,5 +83,13 @@ export default function RegisterPage() {
         </button>
       </form>
     </main>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center p-6 bg-gray-50 text-gray-500">Loading...</div>}>
+      <RegisterForm />
+    </Suspense>
   );
 }
