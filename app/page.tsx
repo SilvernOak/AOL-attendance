@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { supabaseAdmin } from '@/lib/supabase';
 import { CreateEventForm, CopyLinkButton } from './OrganizerControls';
+import { DeleteEventButton } from './DeleteButtons';
 
 async function EventsList() {
   const { data: events } = await supabaseAdmin
@@ -35,6 +36,7 @@ async function EventsList() {
             >
               Manage &amp; Scan →
             </Link>
+            <DeleteEventButton eventId={event.id} eventTitle={event.title} />
           </div>
         </div>
       ))}
