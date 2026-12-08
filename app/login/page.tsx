@@ -40,15 +40,15 @@ function LoginForm() {
     <main className="min-h-screen aol-bg flex items-center justify-center p-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white/95 backdrop-blur-sm border border-amber-200 rounded-3xl shadow-xl shadow-orange-500/10 max-w-sm w-full overflow-hidden"
+        className="bg-white/95 backdrop-blur-md border border-violet-200 rounded-3xl shadow-xl shadow-violet-900/10 max-w-sm w-full overflow-hidden"
       >
-        <div className="h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500" />
+        <div className="h-2 aol-hero" />
         <div className="p-7 space-y-5">
           <BrandMark />
 
           <div>
-            <h1 className="text-2xl font-bold text-stone-900">Organizer Access</h1>
-            <p className="text-sm text-stone-500 mt-1">
+            <h1 className="text-2xl font-bold text-slate-900">Organizer Access</h1>
+            <p className="text-sm text-slate-500 mt-1">
               Enter the club passcode to manage programs and scan attendance.
             </p>
           </div>
@@ -66,12 +66,12 @@ function LoginForm() {
             autoFocus
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
-            className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none p-3 rounded-xl text-stone-900 transition"
+            className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none p-3 rounded-xl text-slate-900 transition"
           />
 
           <button
             disabled={loading}
-            className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white py-3 rounded-xl font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
+            className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 rounded-xl font-semibold shadow-sm shadow-orange-500/20 transition disabled:opacity-50 cursor-pointer"
           >
             {loading ? 'Checking...' : 'Unlock'}
           </button>
@@ -85,7 +85,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen aol-bg flex items-center justify-center p-6 text-stone-500">
+        <div className="min-h-screen aol-bg flex items-center justify-center p-6 text-slate-500">
           Loading...
         </div>
       }

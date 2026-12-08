@@ -22,7 +22,7 @@ export function CopyLinkButton({
   const styles =
     variant === 'hero'
       ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'
-      : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200';
+      : 'bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200';
 
   return (
     <button
@@ -83,15 +83,13 @@ export function CreateEventForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white/90 backdrop-blur-sm border border-amber-200/80 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5"
+      className="bg-white/85 backdrop-blur-md border border-violet-200/70 rounded-3xl p-6 sm:p-7 shadow-sm shadow-violet-900/5 space-y-5"
     >
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-stone-900">Create New Program or Event</h2>
-          <p className="text-xs text-stone-500 mt-0.5">
-            Set up a workshop series and add all of its session dates below.
-          </p>
-        </div>
+      <div>
+        <h2 className="text-lg font-bold text-slate-900">Create New Program or Event</h2>
+        <p className="text-xs text-slate-500 mt-0.5">
+          Set up a workshop series and add all of its session dates below.
+        </p>
       </div>
 
       {error && (
@@ -101,7 +99,7 @@ export function CreateEventForm() {
       )}
 
       <div>
-        <label className="block text-sm font-medium text-stone-700 mb-1.5">
+        <label className="block text-sm font-medium text-slate-700 mb-1.5">
           Event / Series Name
         </label>
         <input
@@ -110,17 +108,17 @@ export function CreateEventForm() {
           placeholder="e.g., Happiness Program — December Batch"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-3 text-stone-900 transition"
+          className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none rounded-xl p-3 text-slate-900 transition"
         />
       </div>
 
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-stone-700">Sessions</label>
+          <label className="text-sm font-medium text-slate-700">Sessions</label>
           <button
             type="button"
             onClick={addSessionRow}
-            className="text-sm font-semibold text-orange-600 hover:text-orange-700 cursor-pointer"
+            className="text-sm font-semibold text-violet-700 hover:text-orange-600 transition cursor-pointer"
           >
             + Add Session
           </button>
@@ -133,7 +131,7 @@ export function CreateEventForm() {
               required
               value={session.session_date}
               onChange={(e) => updateSession(idx, 'session_date', e.target.value)}
-              className="bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
+              className="bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none rounded-xl p-2.5 text-sm text-slate-900 transition"
             />
             <input
               type="text"
@@ -141,13 +139,13 @@ export function CreateEventForm() {
               placeholder={`Session ${idx + 1} topic (e.g., Day 1: Intro & Breathwork)`}
               value={session.topic}
               onChange={(e) => updateSession(idx, 'topic', e.target.value)}
-              className="flex-1 bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
+              className="flex-1 bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none rounded-xl p-2.5 text-sm text-slate-900 transition"
             />
             {sessions.length > 1 && (
               <button
                 type="button"
                 onClick={() => removeSessionRow(idx)}
-                className="text-xs font-medium text-red-600 px-3 py-2 hover:bg-red-50 rounded-xl transition cursor-pointer"
+                className="text-xs font-medium text-rose-600 px-3 py-2 hover:bg-rose-50 rounded-xl transition cursor-pointer"
               >
                 Remove
               </button>
@@ -158,7 +156,7 @@ export function CreateEventForm() {
 
       <button
         disabled={loading}
-        className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
+        className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-sm shadow-orange-500/20 transition disabled:opacity-50 cursor-pointer"
       >
         {loading ? 'Creating...' : 'Create Event'}
       </button>

@@ -34,9 +34,9 @@ async function EventDashboardContent({
 
   if (!event) {
     return (
-      <div className="bg-white/90 border border-amber-200 rounded-3xl p-8 text-center space-y-3 shadow-sm">
-        <p className="text-stone-700 font-medium">Event not found.</p>
-        <Link href="/" className="inline-block text-sm font-semibold text-orange-600 hover:underline">
+      <div className="bg-white/90 border border-violet-200 rounded-3xl p-8 text-center space-y-3 shadow-sm">
+        <p className="text-slate-700 font-medium">Event not found.</p>
+        <Link href="/" className="inline-block text-sm font-semibold text-violet-700 hover:underline">
           ← Back to Organizer Hub
         </Link>
       </div>
@@ -74,24 +74,24 @@ async function EventDashboardContent({
 
   return (
     <div className="space-y-8">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between">
+      {/* Top Navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-orange-600 transition"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-orange-600 transition"
         >
           ← All Events
         </Link>
         <BrandMark />
       </div>
 
-      {/* Warm Event Header Card */}
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 p-6 sm:p-8 text-white shadow-lg shadow-orange-500/15">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-yellow-300/20 blur-2xl" />
+      {/* Dawn Gradient Event Header */}
+      <header className="relative overflow-hidden rounded-3xl aol-hero p-6 sm:p-8 text-white shadow-xl shadow-violet-900/15">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-amber-300/25 blur-2xl" />
 
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-100">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-100">
               Program Dashboard
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold mt-1">{event.title}</h1>
@@ -109,7 +109,7 @@ async function EventDashboardContent({
             <CopyLinkButton eventId={event.id} variant="hero" />
             <Link
               href={`/register/${event.id}`}
-              className="bg-white text-orange-700 hover:bg-amber-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition"
+              className="bg-white text-violet-800 hover:bg-violet-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition"
             >
               Open Registration Form →
             </Link>
@@ -125,10 +125,10 @@ async function EventDashboardContent({
 
       {/* Sessions */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-stone-900 px-1">Class Sessions</h2>
+        <h2 className="text-lg font-bold text-slate-900 px-1">Class Sessions</h2>
 
         {sessionList.length === 0 ? (
-          <div className="bg-white/90 border border-amber-200/70 rounded-2xl p-6 text-sm text-stone-500 shadow-sm">
+          <div className="bg-white/85 border border-violet-200/70 rounded-2xl p-6 text-sm text-slate-500 shadow-sm">
             No sessions yet. Add your first session below.
           </div>
         ) : (
@@ -136,20 +136,20 @@ async function EventDashboardContent({
             {sessionList.map((session, idx) => (
               <div
                 key={session.id}
-                className="bg-white/90 backdrop-blur-sm border border-amber-200/70 hover:border-amber-300 rounded-2xl p-5 flex items-center justify-between gap-3 shadow-sm hover:shadow-md transition"
+                className="bg-white/85 backdrop-blur-md border border-violet-200/70 hover:border-violet-300 rounded-2xl p-5 flex items-center justify-between gap-3 shadow-sm shadow-violet-900/5 hover:shadow-md transition"
               >
                 <div className="min-w-0">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-violet-700">
                     Session {idx + 1}
                   </span>
-                  <p className="font-bold text-stone-900 truncate mt-0.5">{session.topic}</p>
-                  <p className="text-xs text-stone-500 mt-1">{session.session_date}</p>
+                  <p className="font-bold text-slate-900 truncate mt-0.5">{session.topic}</p>
+                  <p className="text-xs text-slate-500 mt-1">{session.session_date}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href={`/scan/${session.id}`}
-                    className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-4 py-1.5 rounded-xl text-sm font-semibold shadow-sm transition"
+                    className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-4 py-1.5 rounded-xl text-sm font-semibold shadow-sm shadow-orange-500/20 transition"
                   >
                     Scan
                   </Link>
@@ -169,34 +169,34 @@ async function EventDashboardContent({
 
       {/* Attendee Roster */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-stone-900 px-1">
+        <h2 className="text-lg font-bold text-slate-900 px-1">
           Attendee Roster ({attendees.length})
         </h2>
 
-        <div className="bg-white/90 backdrop-blur-sm border border-amber-200/80 rounded-3xl shadow-sm overflow-hidden">
+        <div className="bg-white/85 backdrop-blur-md border border-violet-200/70 rounded-3xl shadow-sm shadow-violet-900/5 overflow-hidden">
           {attendees.length === 0 ? (
-            <div className="p-8 text-center text-sm text-stone-500">
+            <div className="p-8 text-center text-sm text-slate-500">
               No one has registered yet. Share the registration link above to start collecting sign-ups.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-amber-50/90 border-b border-amber-200/70 text-xs font-semibold uppercase tracking-wider text-amber-900/80">
+                  <tr className="bg-violet-50/90 border-b border-violet-200/70 text-xs font-semibold uppercase tracking-wider text-violet-900/80">
                     <th className="py-3.5 px-5">Name</th>
                     <th className="py-3.5 px-5">Email</th>
                     <th className="py-3.5 px-5 text-right">Classes Attended</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-amber-100/80 text-sm">
+                <tbody className="divide-y divide-violet-100/80 text-sm">
                   {attendees.map((person) => (
-                    <tr key={person.id} className="hover:bg-amber-50/40 transition">
-                      <td className="py-3.5 px-5 font-semibold text-stone-900">
+                    <tr key={person.id} className="hover:bg-violet-50/40 transition">
+                      <td className="py-3.5 px-5 font-semibold text-slate-900">
                         {person.full_name}
                       </td>
-                      <td className="py-3.5 px-5 text-stone-600">{person.email}</td>
+                      <td className="py-3.5 px-5 text-slate-600">{person.email}</td>
                       <td className="py-3.5 px-5 text-right">
-                        <span className="inline-block bg-amber-100 text-amber-900 font-semibold px-3 py-1 rounded-full text-xs">
+                        <span className="inline-block bg-gradient-to-r from-violet-100 to-orange-100 text-violet-900 font-semibold px-3 py-1 rounded-full text-xs">
                           {person.attended} / {sessionList.length}
                         </span>
                       </td>
@@ -218,9 +218,9 @@ export default function EventDashboardPage({
   params: Promise<{ eventId: string }>;
 }) {
   return (
-    <main className="min-h-screen aol-bg text-stone-900 py-8 px-4 sm:px-6">
+    <main className="min-h-screen aol-bg text-slate-900 py-8 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        <Suspense fallback={<p className="text-sm text-stone-500">Loading event...</p>}>
+        <Suspense fallback={<p className="text-sm text-slate-500">Loading event...</p>}>
           <EventDashboardContent params={params} />
         </Suspense>
       </div>

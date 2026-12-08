@@ -40,8 +40,8 @@ export function DeleteEventButton({
 
   const styles =
     variant === 'hero'
-      ? 'bg-red-950/30 hover:bg-red-950/50 text-white border border-white/25 backdrop-blur-sm'
-      : 'border border-red-200 text-red-600 hover:bg-red-50';
+      ? 'bg-rose-950/30 hover:bg-rose-950/50 text-white border border-white/25 backdrop-blur-sm'
+      : 'border border-rose-200 text-rose-600 hover:bg-rose-50';
 
   return (
     <button
@@ -92,7 +92,7 @@ export function DeleteSessionButton({
       type="button"
       onClick={handleDelete}
       disabled={deleting}
-      className="border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-xl text-sm font-medium transition disabled:opacity-50 cursor-pointer"
+      className="border border-rose-200 text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-xl text-sm font-medium transition disabled:opacity-50 cursor-pointer"
     >
       {deleting ? '...' : 'Delete'}
     </button>

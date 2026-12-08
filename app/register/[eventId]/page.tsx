@@ -37,8 +37,8 @@ function RegisterForm() {
   if (pass) {
     return (
       <main className="min-h-screen aol-bg flex items-center justify-center p-6">
-        <div className="bg-white/95 backdrop-blur-sm border border-amber-200 rounded-3xl shadow-xl shadow-orange-500/10 max-w-sm w-full overflow-hidden">
-          <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-6 py-5 text-white text-center">
+        <div className="bg-white/95 backdrop-blur-md border border-violet-200 rounded-3xl shadow-xl shadow-violet-900/10 max-w-sm w-full overflow-hidden">
+          <div className="aol-hero px-6 py-5 text-white text-center">
             <div className="flex justify-center mb-2">
               <BrandMark light />
             </div>
@@ -46,11 +46,11 @@ function RegisterForm() {
           </div>
 
           <div className="p-6 text-center space-y-4">
-            <p className="text-sm text-stone-600">
-              Save or screenshot this pass, <strong className="text-stone-900">{pass.fullName}</strong>. Show it at every session entrance.
+            <p className="text-sm text-slate-600">
+              Save or screenshot this pass, <strong className="text-slate-900">{pass.fullName}</strong>. Show it at every session entrance.
             </p>
 
-            <div className="bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-2xl p-4 inline-block">
+            <div className="bg-gradient-to-br from-violet-50 to-amber-50 border-2 border-dashed border-violet-300 rounded-2xl p-4 inline-block">
               <img
                 src={pass.qrDataUrl}
                 alt="Your attendance QR pass"
@@ -61,7 +61,7 @@ function RegisterForm() {
             <a
               href={pass.qrDataUrl}
               download={`${pass.fullName.replace(/\s+/g, '_')}_AOL_pass.png`}
-              className="inline-block w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white py-3 rounded-xl font-semibold shadow-sm transition"
+              className="inline-block w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 rounded-xl font-semibold shadow-sm shadow-orange-500/20 transition"
             >
               Download QR Pass
             </a>
@@ -75,15 +75,15 @@ function RegisterForm() {
     <main className="min-h-screen aol-bg flex items-center justify-center p-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white/95 backdrop-blur-sm border border-amber-200 rounded-3xl shadow-xl shadow-orange-500/10 max-w-sm w-full overflow-hidden"
+        className="bg-white/95 backdrop-blur-md border border-violet-200 rounded-3xl shadow-xl shadow-violet-900/10 max-w-sm w-full overflow-hidden"
       >
-        <div className="h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500" />
+        <div className="h-2 aol-hero" />
         <div className="p-7 space-y-5">
           <div className="space-y-3">
             <BrandMark />
             <div>
-              <h1 className="text-2xl font-bold text-stone-900">Event Registration</h1>
-              <p className="text-sm text-stone-500 mt-0.5">
+              <h1 className="text-2xl font-bold text-slate-900">Event Registration</h1>
+              <p className="text-sm text-slate-500 mt-0.5">
                 Enter your details to receive your personal QR attendance pass.
               </p>
             </div>
@@ -102,7 +102,7 @@ function RegisterForm() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none p-3 rounded-xl text-stone-900 transition"
+              className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none p-3 rounded-xl text-slate-900 transition"
             />
             <input
               type="email"
@@ -110,13 +110,13 @@ function RegisterForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none p-3 rounded-xl text-stone-900 transition"
+              className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none p-3 rounded-xl text-slate-900 transition"
             />
           </div>
 
           <button
             disabled={loading}
-            className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white py-3 rounded-xl font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
+            className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 rounded-xl font-semibold shadow-sm shadow-orange-500/20 transition disabled:opacity-50 cursor-pointer"
           >
             {loading ? 'Generating Pass...' : 'Get My QR Pass'}
           </button>
@@ -130,7 +130,7 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen aol-bg flex items-center justify-center p-6 text-stone-500">
+        <div className="min-h-screen aol-bg flex items-center justify-center p-6 text-slate-500">
           Loading...
         </div>
       }

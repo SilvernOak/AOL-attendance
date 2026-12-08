@@ -5,15 +5,22 @@
 }
 
 body {
-  background-color: #fffbf5;
-  color: #1c1917;
+  background-color: #fcfaff;
+  color: #1e1b2e;
 }
 
+/* Soft dawn-sky ambient background (lavender + warm sunrise) */
 .aol-bg {
-  background-color: #fffbf5;
+  background-color: #fcfaff;
   background-image:
-    radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.22) 0px, transparent 48%),
-    radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.16) 0px, transparent 45%),
-    radial-gradient(at 50% 100%, rgba(253, 224, 71, 0.14) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(251, 146, 60, 0.20) 0px, transparent 46%),
+    radial-gradient(at 85% 95%, rgba(196, 181, 253, 0.22) 0px, transparent 48%),
+    radial-gradient(at 15% 100%, rgba(253, 224, 71, 0.14) 0px, transparent 45%);
   background-attachment: fixed;
+}
+
+/* Rich twilight-lavender to saffron-sunrise hero banner */
+.aol-hero {
+  background: linear-gradient(125deg, #5b21b6 0%, #7c3aed 34%, #d95d62 70%, #f97316 100%);
 }

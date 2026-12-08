@@ -45,28 +45,30 @@ function ScannerView() {
   const bannerStyles = {
     success: 'bg-emerald-600 text-white border border-emerald-400/40',
     warning: 'bg-amber-500 text-white border border-amber-300/40',
-    error: 'bg-red-600 text-white border border-red-400/40',
+    error: 'bg-rose-600 text-white border border-rose-400/40',
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950 text-white flex flex-col items-center p-6 gap-6">
+    <main className="min-h-screen bg-gradient-to-b from-slate-950 via-violet-950 to-slate-950 text-white flex flex-col items-center p-6 gap-6">
       <div className="w-full max-w-sm flex items-center justify-between">
         <BrandMark light />
         <Link
           href="/"
-          className="text-xs font-medium text-amber-200 hover:text-white bg-white/10 px-3 py-1.5 rounded-lg transition"
+          className="text-xs font-semibold text-violet-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-xl transition"
         >
           Hub
         </Link>
       </div>
 
-      <div className="w-full max-w-sm overflow-hidden rounded-3xl border-2 border-amber-500/60 shadow-2xl shadow-orange-500/15 bg-black">
-        <Scanner
-          onScan={handleScan}
-          paused={paused}
-          formats={['qr_code']}
-          constraints={{ facingMode: 'environment' }}
-        />
+      <div className="w-full max-w-sm p-[2px] rounded-3xl aol-hero shadow-2xl shadow-violet-900/40">
+        <div className="overflow-hidden rounded-[22px] bg-black">
+          <Scanner
+            onScan={handleScan}
+            paused={paused}
+            formats={['qr_code']}
+            constraints={{ facingMode: 'environment' }}
+          />
+        </div>
       </div>
 
       {feedback && (
@@ -78,7 +80,7 @@ function ScannerView() {
         </div>
       )}
 
-      <p className="text-xs text-amber-100/70">
+      <p className="text-xs text-violet-200/80">
         {paused ? 'Processing scan...' : 'Point camera at attendee QR pass'}
       </p>
     </main>
@@ -89,7 +91,7 @@ export default function ScanPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-stone-950 text-amber-200/70 flex items-center justify-center p-6">
+        <div className="min-h-screen bg-violet-950 text-violet-200/70 flex items-center justify-center p-6">
           Loading scanner...
         </div>
       }
