@@ -14,7 +14,7 @@ body {
   background-color: #f8f5ff;
   background-image:
     radial-gradient(at 92% 6%, rgba(251, 146, 60, 0.14) 0px, transparent 42%),
-    linear-gradient(180deg, #ece5ff 0%, #f5f1ff 42%, #fcfaff 78%, #fffcf9 100%);
+    linear-gradient(180deg, #e4d9ff 0%, #f5f1ff 42%, #fcfaff 78%, #fffcf9 100%);
   background-attachment: fixed;
 }
 
