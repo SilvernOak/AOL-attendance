@@ -3,7 +3,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export function CopyLinkButton({ eventId }: { eventId: string }) {
+export function CopyLinkButton({
+  eventId,
+  variant = 'light',
+}: {
+  eventId: string;
+  variant?: 'light' | 'hero';
+}) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -13,13 +19,18 @@ export function CopyLinkButton({ eventId }: { eventId: string }) {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  const styles =
+    variant === 'hero'
+      ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'
+      : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200';
+
   return (
     <button
       type="button"
       onClick={handleCopy}
-      className="border border-gray-300 hover:bg-gray-100 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition"
+      className={`px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${styles}`}
     >
-      {copied ? 'Copied Link!' : 'Copy Registration Link'}
+      {copied ? '✓ Copied Link!' : 'Copy Registration Link'}
     </button>
   );
 }
@@ -70,42 +81,59 @@ export function CreateEventForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border rounded-2xl p-6 shadow-sm space-y-4">
-      <h2 className="text-lg font-bold text-gray-900">Create New Event</h2>
-      {error && <p className="text-sm text-red-600 bg-red-50 p-2.5 rounded-lg">{error}</p>}
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white/90 backdrop-blur-sm border border-amber-200/80 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5"
+    >
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-lg font-bold text-stone-900">Create New Program or Event</h2>
+          <p className="text-xs text-stone-500 mt-0.5">
+            Set up a workshop series and add all of its session dates below.
+          </p>
+        </div>
+      </div>
+
+      {error && (
+        <p className="text-sm text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+          {error}
+        </p>
+      )}
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Event / Series Name</label>
+        <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          Event / Series Name
+        </label>
         <input
           type="text"
           required
           placeholder="e.g., Happiness Program — December Batch"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full border rounded-lg p-2.5 text-gray-900"
+          className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-3 text-stone-900 transition"
         />
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-gray-700">Sessions</label>
+          <label className="text-sm font-medium text-stone-700">Sessions</label>
           <button
             type="button"
             onClick={addSessionRow}
-            className="text-sm font-medium text-blue-600 hover:underline"
+            className="text-sm font-semibold text-orange-600 hover:text-orange-700 cursor-pointer"
           >
             + Add Session
           </button>
         </div>
 
         {sessions.map((session, idx) => (
-          <div key={idx} className="flex flex-col sm:flex-row gap-2">
+          <div key={idx} className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="date"
               required
               value={session.session_date}
               onChange={(e) => updateSession(idx, 'session_date', e.target.value)}
-              className="border rounded-lg p-2 text-sm text-gray-900"
+              className="bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
             />
             <input
               type="text"
@@ -113,13 +141,13 @@ export function CreateEventForm() {
               placeholder={`Session ${idx + 1} topic (e.g., Day 1: Intro & Breathwork)`}
               value={session.topic}
               onChange={(e) => updateSession(idx, 'topic', e.target.value)}
-              className="flex-1 border rounded-lg p-2 text-sm text-gray-900"
+              className="flex-1 bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
             />
             {sessions.length > 1 && (
               <button
                 type="button"
                 onClick={() => removeSessionRow(idx)}
-                className="text-xs text-red-600 px-2 py-1 hover:bg-red-50 rounded"
+                className="text-xs font-medium text-red-600 px-3 py-2 hover:bg-red-50 rounded-xl transition cursor-pointer"
               >
                 Remove
               </button>
@@ -130,7 +158,7 @@ export function CreateEventForm() {
 
       <button
         disabled={loading}
-        className="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50"
+        className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
       >
         {loading ? 'Creating...' : 'Create Event'}
       </button>

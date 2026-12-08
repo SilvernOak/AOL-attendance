@@ -37,30 +37,34 @@ export default function AddSessionForm({ eventId }: { eventId: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border rounded-2xl p-4 shadow-sm space-y-3"
+      className="bg-white/90 backdrop-blur-sm border border-amber-200/80 rounded-2xl p-5 shadow-sm space-y-3"
     >
-      <h3 className="text-sm font-bold text-gray-900">Add Another Session</h3>
-      {error && <p className="text-xs text-red-600 bg-red-50 p-2 rounded">{error}</p>}
+      <h3 className="text-sm font-bold text-stone-900">Add Another Session</h3>
+      {error && (
+        <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-xl">
+          {error}
+        </p>
+      )}
 
-      <div className="flex flex-col sm:flex-row gap-2">
+      <div className="flex flex-col sm:flex-row gap-2.5">
         <input
           type="date"
           required
           value={sessionDate}
           onChange={(e) => setSessionDate(e.target.value)}
-          className="border rounded-lg p-2 text-sm text-gray-900"
+          className="bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
         />
         <input
           type="text"
           required
-          placeholder="Session topic (e.g., Day 3: Follow-up)"
+          placeholder="Session topic (e.g., Day 3: Sudarshan Kriya Follow-up)"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="flex-1 border rounded-lg p-2 text-sm text-gray-900"
+          className="flex-1 bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none rounded-xl p-2.5 text-sm text-stone-900 transition"
         />
         <button
           disabled={loading}
-          className="bg-black text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+          className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
         >
           {loading ? 'Adding...' : '+ Add Session'}
         </button>

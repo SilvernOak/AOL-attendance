@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { BrandMark } from '@/app/BrandMark';
 
 function LoginForm() {
   const router = useRouter();
@@ -36,36 +37,45 @@ function LoginForm() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-gray-50">
+    <main className="min-h-screen aol-bg flex items-center justify-center p-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-2xl shadow-md max-w-sm w-full space-y-4"
+        className="bg-white/95 backdrop-blur-sm border border-amber-200 rounded-3xl shadow-xl shadow-orange-500/10 max-w-sm w-full overflow-hidden"
       >
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Organizer Access</h1>
-          <p className="text-sm text-gray-600 mt-1">
-            Enter the club passcode to manage events and scan attendance.
-          </p>
+        <div className="h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500" />
+        <div className="p-7 space-y-5">
+          <BrandMark />
+
+          <div>
+            <h1 className="text-2xl font-bold text-stone-900">Organizer Access</h1>
+            <p className="text-sm text-stone-500 mt-1">
+              Enter the club passcode to manage programs and scan attendance.
+            </p>
+          </div>
+
+          {error && (
+            <p className="text-sm text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+              {error}
+            </p>
+          )}
+
+          <input
+            type="password"
+            placeholder="Club Passcode"
+            required
+            autoFocus
+            value={passcode}
+            onChange={(e) => setPasscode(e.target.value)}
+            className="w-full bg-white border border-stone-200 focus:border-orange-400 focus:ring-2 focus:ring-amber-200 outline-none p-3 rounded-xl text-stone-900 transition"
+          />
+
+          <button
+            disabled={loading}
+            className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white py-3 rounded-xl font-semibold shadow-sm transition disabled:opacity-50 cursor-pointer"
+          >
+            {loading ? 'Checking...' : 'Unlock'}
+          </button>
         </div>
-
-        {error && <p className="text-sm text-red-600 bg-red-50 p-2.5 rounded-lg">{error}</p>}
-
-        <input
-          type="password"
-          placeholder="Club Passcode"
-          required
-          autoFocus
-          value={passcode}
-          onChange={(e) => setPasscode(e.target.value)}
-          className="w-full border p-2.5 rounded-lg text-gray-900"
-        />
-
-        <button
-          disabled={loading}
-          className="w-full bg-black text-white py-2.5 rounded-lg font-medium disabled:opacity-50"
-        >
-          {loading ? 'Checking...' : 'Unlock'}
-        </button>
       </form>
     </main>
   );
@@ -75,7 +85,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center p-6 bg-gray-50 text-gray-500">
+        <div className="min-h-screen aol-bg flex items-center justify-center p-6 text-stone-500">
           Loading...
         </div>
       }

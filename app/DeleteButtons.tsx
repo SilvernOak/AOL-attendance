@@ -7,10 +7,12 @@ export function DeleteEventButton({
   eventId,
   eventTitle,
   redirectHome = false,
+  variant = 'light',
 }: {
   eventId: string;
   eventTitle: string;
   redirectHome?: boolean;
+  variant?: 'light' | 'hero';
 }) {
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
@@ -36,12 +38,17 @@ export function DeleteEventButton({
     router.refresh();
   }
 
+  const styles =
+    variant === 'hero'
+      ? 'bg-red-950/30 hover:bg-red-950/50 text-white border border-white/25 backdrop-blur-sm'
+      : 'border border-red-200 text-red-600 hover:bg-red-50';
+
   return (
     <button
       type="button"
       onClick={handleDelete}
       disabled={deleting}
-      className="border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg text-sm font-medium transition disabled:opacity-50"
+      className={`px-3.5 py-2 rounded-xl text-sm font-medium transition disabled:opacity-50 cursor-pointer ${styles}`}
     >
       {deleting ? 'Deleting...' : 'Delete'}
     </button>
@@ -85,7 +92,7 @@ export function DeleteSessionButton({
       type="button"
       onClick={handleDelete}
       disabled={deleting}
-      className="border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg text-sm font-medium transition disabled:opacity-50"
+      className="border border-red-200 text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-xl text-sm font-medium transition disabled:opacity-50 cursor-pointer"
     >
       {deleting ? '...' : 'Delete'}
     </button>

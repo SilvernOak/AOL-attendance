@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { supabaseAdmin } from '@/lib/supabase';
+import { BrandMark } from '@/app/BrandMark';
 import { CopyLinkButton } from '@/app/OrganizerControls';
 import { DeleteEventButton, DeleteSessionButton } from '@/app/DeleteButtons';
 import AddSessionForm from './AddSessionForm';
@@ -33,10 +34,10 @@ async function EventDashboardContent({
 
   if (!event) {
     return (
-      <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-3 shadow-sm">
-        <p className="text-gray-700 font-medium">Event not found.</p>
-        <Link href="/" className="inline-block text-sm text-blue-600 hover:underline">
-          ← Back to all events
+      <div className="bg-white/90 border border-amber-200 rounded-3xl p-8 text-center space-y-3 shadow-sm">
+        <p className="text-stone-700 font-medium">Event not found.</p>
+        <Link href="/" className="inline-block text-sm font-semibold text-orange-600 hover:underline">
+          ← Back to Organizer Hub
         </Link>
       </div>
     );
@@ -73,61 +74,82 @@ async function EventDashboardContent({
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="space-y-4">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-gray-900 transition"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-orange-600 transition"
         >
           ← All Events
         </Link>
+        <BrandMark />
+      </div>
 
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Warm Event Header Card */}
+      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 p-6 sm:p-8 text-white shadow-lg shadow-orange-500/15">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-yellow-300/20 blur-2xl" />
+
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">{event.title}</h1>
-            <p className="text-sm text-gray-500 mt-1">
-              {sessionList.length} {sessionList.length === 1 ? 'session' : 'sessions'} ·{' '}
-              {attendees.length} registered
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-100">
+              Program Dashboard
             </p>
+            <h1 className="text-2xl sm:text-3xl font-bold mt-1">{event.title}</h1>
+            <div className="flex items-center gap-2 mt-3">
+              <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
+                {sessionList.length} {sessionList.length === 1 ? 'session' : 'sessions'}
+              </span>
+              <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
+                {attendees.length} registered
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <CopyLinkButton eventId={event.id} />
+            <CopyLinkButton eventId={event.id} variant="hero" />
             <Link
               href={`/register/${event.id}`}
-              className="bg-black text-white hover:bg-gray-800 px-4 py-1.5 rounded-lg text-sm font-medium transition"
+              className="bg-white text-orange-700 hover:bg-amber-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition"
             >
               Open Registration Form →
             </Link>
-            <DeleteEventButton eventId={event.id} eventTitle={event.title} redirectHome />
+            <DeleteEventButton
+              eventId={event.id}
+              eventTitle={event.title}
+              redirectHome
+              variant="hero"
+            />
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Sessions */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-gray-900">Class Sessions</h2>
+        <h2 className="text-lg font-bold text-stone-900 px-1">Class Sessions</h2>
 
         {sessionList.length === 0 ? (
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 text-sm text-gray-500 shadow-sm">
+          <div className="bg-white/90 border border-amber-200/70 rounded-2xl p-6 text-sm text-stone-500 shadow-sm">
             No sessions yet. Add your first session below.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {sessionList.map((session) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {sessionList.map((session, idx) => (
               <div
                 key={session.id}
-                className="bg-white border border-gray-200 rounded-2xl p-5 flex items-center justify-between gap-3 shadow-sm"
+                className="bg-white/90 backdrop-blur-sm border border-amber-200/70 hover:border-amber-300 rounded-2xl p-5 flex items-center justify-between gap-3 shadow-sm hover:shadow-md transition"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-gray-900 truncate">{session.topic}</p>
-                  <p className="text-sm text-gray-500 mt-0.5">{session.session_date}</p>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
+                    Session {idx + 1}
+                  </span>
+                  <p className="font-bold text-stone-900 truncate mt-0.5">{session.topic}</p>
+                  <p className="text-xs text-stone-500 mt-1">{session.session_date}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href={`/scan/${session.id}`}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition"
+                    className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-4 py-1.5 rounded-xl text-sm font-semibold shadow-sm transition"
                   >
                     Scan
                   </Link>
@@ -147,34 +169,34 @@ async function EventDashboardContent({
 
       {/* Attendee Roster */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-gray-900">
+        <h2 className="text-lg font-bold text-stone-900 px-1">
           Attendee Roster ({attendees.length})
         </h2>
 
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white/90 backdrop-blur-sm border border-amber-200/80 rounded-3xl shadow-sm overflow-hidden">
           {attendees.length === 0 ? (
-            <div className="p-8 text-center text-sm text-gray-500">
+            <div className="p-8 text-center text-sm text-stone-500">
               No one has registered yet. Share the registration link above to start collecting sign-ups.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                    <th className="py-3 px-5">Name</th>
-                    <th className="py-3 px-5">Email</th>
-                    <th className="py-3 px-5 text-right">Classes Attended</th>
+                  <tr className="bg-amber-50/90 border-b border-amber-200/70 text-xs font-semibold uppercase tracking-wider text-amber-900/80">
+                    <th className="py-3.5 px-5">Name</th>
+                    <th className="py-3.5 px-5">Email</th>
+                    <th className="py-3.5 px-5 text-right">Classes Attended</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 text-sm">
+                <tbody className="divide-y divide-amber-100/80 text-sm">
                   {attendees.map((person) => (
-                    <tr key={person.id} className="hover:bg-gray-50/60 transition">
-                      <td className="py-3.5 px-5 font-medium text-gray-900">
+                    <tr key={person.id} className="hover:bg-amber-50/40 transition">
+                      <td className="py-3.5 px-5 font-semibold text-stone-900">
                         {person.full_name}
                       </td>
-                      <td className="py-3.5 px-5 text-gray-600">{person.email}</td>
+                      <td className="py-3.5 px-5 text-stone-600">{person.email}</td>
                       <td className="py-3.5 px-5 text-right">
-                        <span className="inline-block bg-gray-100 text-gray-800 font-medium px-2.5 py-0.5 rounded-full text-xs">
+                        <span className="inline-block bg-amber-100 text-amber-900 font-semibold px-3 py-1 rounded-full text-xs">
                           {person.attended} / {sessionList.length}
                         </span>
                       </td>
@@ -196,9 +218,9 @@ export default function EventDashboardPage({
   params: Promise<{ eventId: string }>;
 }) {
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900 py-10 px-6">
+    <main className="min-h-screen aol-bg text-stone-900 py-8 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
-        <Suspense fallback={<p className="text-sm text-gray-500">Loading event...</p>}>
+        <Suspense fallback={<p className="text-sm text-stone-500">Loading event...</p>}>
           <EventDashboardContent params={params} />
         </Suspense>
       </div>
