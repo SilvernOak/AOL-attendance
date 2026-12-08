@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { supabaseAdmin } from '@/lib/supabase';
+import AddSessionForm from './AddSessionForm';
 
 async function DashboardContent({
   params,
@@ -65,6 +66,8 @@ async function DashboardContent({
             </div>
           ))}
         </div>
+        
+        <AddSessionForm eventId={event.id} />
       </section>
 
       {/* Attendance Table */}
