@@ -5,10 +5,12 @@ import { BrandMark } from '@/app/BrandMark';
 import { CopyLinkButton } from '@/app/OrganizerControls';
 import { DeleteEventButton, DeleteSessionButton } from '@/app/DeleteButtons';
 import AddSessionForm from './AddSessionForm';
+import BulkRegisterForm from './BulkRegisterForm';
 
 type Person = {
   id: string;
   full_name: string;
+  phone: string | null;
   email: string;
 };
 
@@ -28,7 +30,7 @@ async function EventDashboardContent({
       .order('session_date', { ascending: true }),
     supabaseAdmin
       .from('registrations')
-      .select('person_id, people(id, full_name, email)')
+      .select('person_id, people(id, full_name, phone, email)')
       .eq('event_id', eventId),
   ]);
 
@@ -167,16 +169,18 @@ async function EventDashboardContent({
         <AddSessionForm eventId={event.id} />
       </section>
 
-      {/* Attendee Roster */}
+      {/* Attendee Roster & Bulk CSV Upload */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-slate-900 px-1">
           Attendee Roster ({attendees.length})
         </h2>
 
+        <BulkRegisterForm eventId={event.id} />
+
         <div className="bg-white/85 backdrop-blur-md border border-violet-200/70 rounded-3xl shadow-sm shadow-violet-900/5 overflow-hidden">
           {attendees.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-500">
-              No one has registered yet. Share the registration link above to start collecting sign-ups.
+              No one has registered yet. Share the registration link or upload a CSV above.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -184,6 +188,7 @@ async function EventDashboardContent({
                 <thead>
                   <tr className="bg-violet-50/90 border-b border-violet-200/70 text-xs font-semibold uppercase tracking-wider text-violet-900/80">
                     <th className="py-3.5 px-5">Name</th>
+                    <th className="py-3.5 px-5">Phone</th>
                     <th className="py-3.5 px-5">Email</th>
                     <th className="py-3.5 px-5 text-right">Classes Attended</th>
                   </tr>
@@ -193,6 +198,9 @@ async function EventDashboardContent({
                     <tr key={person.id} className="hover:bg-violet-50/40 transition">
                       <td className="py-3.5 px-5 font-semibold text-slate-900">
                         {person.full_name}
+                      </td>
+                      <td className="py-3.5 px-5 text-slate-600 whitespace-nowrap">
+                        {person.phone || '—'}
                       </td>
                       <td className="py-3.5 px-5 text-slate-600">{person.email}</td>
                       <td className="py-3.5 px-5 text-right">

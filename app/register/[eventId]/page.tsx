@@ -7,6 +7,7 @@ import { BrandMark } from '@/app/BrandMark';
 function RegisterForm() {
   const { eventId } = useParams<{ eventId: string }>();
   const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState<{ fullName: string; qrDataUrl: string } | null>(null);
   const [error, setError] = useState('');
@@ -20,7 +21,7 @@ function RegisterForm() {
     const res = await fetch('/api/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fullName, email, eventId }),
+      body: JSON.stringify({ fullName, phone, email, eventId }),
     });
 
     const data = await res.json();
@@ -47,7 +48,9 @@ function RegisterForm() {
 
           <div className="p-6 text-center space-y-4">
             <p className="text-sm text-slate-600">
-              Save or screenshot this pass, <strong className="text-slate-900">{pass.fullName}</strong>. Show it at every session entrance.
+              Save or screenshot this pass,{' '}
+              <strong className="text-slate-900">{pass.fullName}</strong>. Show it at every session
+              entrance.
             </p>
 
             <div className="bg-gradient-to-br from-violet-50 to-amber-50 border-2 border-dashed border-violet-300 rounded-2xl p-4 inline-block">
@@ -102,6 +105,14 @@ function RegisterForm() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
+              className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none p-3 rounded-xl text-slate-900 transition"
+            />
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               className="w-full bg-white border border-violet-200/80 focus:border-violet-500 focus:ring-2 focus:ring-violet-200 outline-none p-3 rounded-xl text-slate-900 transition"
             />
             <input
