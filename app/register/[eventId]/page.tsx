@@ -9,7 +9,7 @@ function RegisterForm() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [pass, setPass] = useState<{ fullName: string; qrDataUrl: string } | null>(null);
+  const [pass, setPass] = useState<{ fullName: string; qrDataUrl: string; emailSent?: boolean} | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -32,7 +32,7 @@ function RegisterForm() {
       return;
     }
 
-    setPass({ fullName: data.fullName, qrDataUrl: data.qrDataUrl });
+    setPass({ fullName: data.fullName, qrDataUrl: data.qrDataUrl, emailSent: data.emailSent });
   }
 
   if (pass) {
@@ -66,8 +66,14 @@ function RegisterForm() {
               download={`${pass.fullName.replace(/\s+/g, '_')}_AOL_pass.png`}
               className="inline-block w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-3 rounded-xl font-semibold shadow-sm shadow-orange-500/20 transition"
             >
-              Download QR Pass
+              Download QR Pass  
             </a>
+
+            {pass.emailSent && (
+              <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3">
+                ✓ A copy of your QR pass has also been emailed to you.
+              </p>
+            )}
           </div>
         </div>
       </main>

@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
+import { createMailTransporter, sendQrPassEmail } from '@/lib/email';
+
+export const maxDuration = 60;
 
 type IncomingRow = {
   full_name?: string;
@@ -13,7 +16,10 @@ export async function POST(
 ) {
   try {
     const { eventId } = await params;
-    const { rows } = (await request.json()) as { rows?: IncomingRow[] };
+    const { rows, sendEmails = true } = (await request.json()) as {
+      rows?: IncomingRow[];
+      sendEmails?: boolean;
+    };
 
     if (!Array.isArray(rows) || rows.length === 0) {
       return NextResponse.json(
@@ -22,10 +28,9 @@ export async function POST(
       );
     }
 
-    // 1. Verify the event exists
     const { data: event } = await supabaseAdmin
       .from('events')
-      .select('id')
+      .select('id, title')
       .eq('id', eventId)
       .maybeSingle();
 
@@ -33,7 +38,6 @@ export async function POST(
       return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
     }
 
-    // 2. Clean, validate, and deduplicate rows by email
     const dedupedByEmail = new Map<
       string,
       { full_name: string; phone: string; email: string }
@@ -63,7 +67,6 @@ export async function POST(
 
     const emails = validRows.map((r) => r.email);
 
-    // 3. Find existing people by email
     const { data: existingPeople, error: lookupErr } = await supabaseAdmin
       .from('people')
       .select('id, email')
@@ -78,7 +81,6 @@ export async function POST(
       emailToId.set(p.email.toLowerCase(), p.id);
     }
 
-    // 4. Insert new people and update existing people's name/phone
     const newPeopleRows = validRows.filter((r) => !emailToId.has(r.email));
     const existingToUpdate = validRows.filter((r) => emailToId.has(r.email));
 
@@ -89,10 +91,7 @@ export async function POST(
         .select('id, email');
 
       if (insertPeopleErr || !insertedPeople) {
-        return NextResponse.json(
-          { error: 'Failed to save new registrants.' },
-          { status: 500 }
-        );
+        return NextResponse.json({ error: 'Failed to save new registrants.' }, { status: 500 });
       }
 
       for (const p of insertedPeople) {
@@ -111,7 +110,6 @@ export async function POST(
       );
     }
 
-    // 5. Register everyone not yet registered for this event
     const personIds = Array.from(new Set(validRows.map((r) => emailToId.get(r.email)!)));
 
     const { data: existingRegs } = await supabaseAdmin
@@ -121,14 +119,14 @@ export async function POST(
       .in('person_id', personIds);
 
     const alreadyRegisteredIds = new Set((existingRegs ?? []).map((r) => r.person_id));
-    const newRegistrationRows = personIds
-      .filter((id) => !alreadyRegisteredIds.has(id))
-      .map((person_id) => ({ event_id: eventId, person_id }));
+    const newlyRegisteredPeople = validRows
+      .map((r) => ({ ...r, id: emailToId.get(r.email)! }))
+      .filter((p) => !alreadyRegisteredIds.has(p.id));
 
-    if (newRegistrationRows.length > 0) {
+    if (newlyRegisteredPeople.length > 0) {
       const { error: regErr } = await supabaseAdmin
         .from('registrations')
-        .insert(newRegistrationRows);
+        .insert(newlyRegisteredPeople.map((p) => ({ event_id: eventId, person_id: p.id })));
 
       if (regErr) {
         return NextResponse.json(
@@ -138,10 +136,49 @@ export async function POST(
       }
     }
 
+    // Send QR pass emails to newly registered attendees
+    let emailsSent = 0;
+    let emailsFailed = 0;
+
+    if (sendEmails && newlyRegisteredPeople.length > 0) {
+      const transporter = createMailTransporter(true);
+      if (transporter) {
+        const origin = new URL(request.url).origin;
+        try {
+          const BATCH_SIZE = 5;
+          for (let i = 0; i < newlyRegisteredPeople.length; i += BATCH_SIZE) {
+            const batch = newlyRegisteredPeople.slice(i, i + BATCH_SIZE);
+            const outcomes = await Promise.all(
+              batch.map((person) =>
+                sendQrPassEmail({
+                  to: person.email,
+                  fullName: person.full_name,
+                  eventTitle: event.title,
+                  personId: person.id,
+                  passUrl: `${origin}/pass/${event.id}/${person.id}`,
+                  transporter,
+                })
+              )
+            );
+            for (const ok of outcomes) {
+              if (ok) emailsSent++;
+              else emailsFailed++;
+            }
+          }
+        } finally {
+          transporter.close();
+        }
+      } else {
+        emailsFailed = newlyRegisteredPeople.length;
+      }
+    }
+
     return NextResponse.json({
-      registered: newRegistrationRows.length,
+      registered: newlyRegisteredPeople.length,
       alreadyRegistered: alreadyRegisteredIds.size,
       skipped,
+      emailsSent,
+      emailsFailed,
     });
   } catch {
     return NextResponse.json({ error: 'Server error.' }, { status: 500 });

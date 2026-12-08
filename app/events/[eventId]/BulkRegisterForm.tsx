@@ -108,11 +108,14 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
   const [fileName, setFileName] = useState('');
   const [parsedRows, setParsedRows] = useState<ParsedRegistrant[]>([]);
   const [parseSkipped, setParseSkipped] = useState(0);
+  const [sendEmails, setSendEmails] = useState(true);
   const [error, setError] = useState('');
   const [result, setResult] = useState<{
     registered: number;
     alreadyRegistered: number;
     skipped: number;
+    emailsSent: number;
+    emailsFailed: number;
   } | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -165,7 +168,7 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
     const res = await fetch(`/api/events/${eventId}/bulk-register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rows: parsedRows }),
+      body: JSON.stringify({ rows: parsedRows, sendEmails }),
     });
 
     const data = await res.json();
@@ -180,6 +183,8 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
       registered: data.registered,
       alreadyRegistered: data.alreadyRegistered,
       skipped: (data.skipped ?? 0) + parseSkipped,
+      emailsSent: data.emailsSent ?? 0,
+      emailsFailed: data.emailsFailed ?? 0,
     });
     setParsedRows([]);
     setParseSkipped(0);
@@ -215,10 +220,20 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
       )}
 
       {result && (
-        <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
-          <strong>Import complete:</strong> {result.registered} newly registered
-          {result.alreadyRegistered > 0 ? ` · ${result.alreadyRegistered} already registered (updated)` : ''}
-          {result.skipped > 0 ? ` · ${result.skipped} incomplete row(s) skipped` : ''}.
+        <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-3 rounded-xl space-y-1">
+          <p>
+            <strong>Import complete:</strong> {result.registered} newly registered
+            {result.alreadyRegistered > 0
+              ? ` · ${result.alreadyRegistered} already registered (updated)`
+              : ''}
+            {result.skipped > 0 ? ` · ${result.skipped} incomplete row(s) skipped` : ''}.
+          </p>
+          {(result.emailsSent > 0 || result.emailsFailed > 0) && (
+            <p>
+              <strong>QR Emails:</strong> {result.emailsSent} sent
+              {result.emailsFailed > 0 ? ` · ${result.emailsFailed} failed (you can resend from the table below)` : ''}.
+            </p>
+          )}
         </div>
       )}
 
@@ -238,12 +253,24 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
           className="shrink-0 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm shadow-orange-500/20 transition disabled:opacity-45 cursor-pointer"
         >
           {loading
-            ? 'Importing...'
+            ? sendEmails
+              ? 'Importing & Emailing...'
+              : 'Importing...'
             : parsedRows.length > 0
               ? `Import ${parsedRows.length} ${parsedRows.length === 1 ? 'Person' : 'People'}`
               : 'Import CSV'}
         </button>
       </div>
+
+      <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          checked={sendEmails}
+          onChange={(e) => setSendEmails(e.target.checked)}
+          className="rounded border-violet-300 text-violet-600 focus:ring-violet-400"
+        />
+        Automatically email QR passes to newly registered attendees
+      </label>
 
       {parsedRows.length > 0 && (
         <div className="bg-violet-50/60 border border-violet-200/70 rounded-xl p-3 space-y-2">
@@ -259,9 +286,7 @@ export default function BulkRegisterForm({ eventId }: { eventId: string }) {
               </li>
             ))}
             {parsedRows.length > 3 && (
-              <li className="text-slate-400">
-                …and {parsedRows.length - 3} more
-              </li>
+              <li className="text-slate-400">…and {parsedRows.length - 3} more</li>
             )}
           </ul>
         </div>

@@ -6,6 +6,7 @@ import { CopyLinkButton } from '@/app/OrganizerControls';
 import { DeleteEventButton, DeleteSessionButton } from '@/app/DeleteButtons';
 import AddSessionForm from './AddSessionForm';
 import BulkRegisterForm from './BulkRegisterForm';
+import RosterActions from './RosterActions';
 
 type Person = {
   id: string;
@@ -193,6 +194,7 @@ async function EventDashboardContent({
                     <th className="py-3.5 px-5 text-right">Classes Attended</th>
                   </tr>
                 </thead>
+                <th className="py-3.5 px-5 text-right">Send Pass</th>
                 <tbody className="divide-y divide-violet-100/80 text-sm">
                   {attendees.map((person) => (
                     <tr key={person.id} className="hover:bg-violet-50/40 transition">
@@ -208,9 +210,18 @@ async function EventDashboardContent({
                           {person.attended} / {sessionList.length}
                         </span>
                       </td>
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                        <RosterActions
+                          eventId={event.id}
+                          eventTitle={event.title}
+                          personId={person.id}
+                          fullName={person.full_name}
+                          phone={person.phone}
+                        />
+                      </td>
                     </tr>
                   ))}
-                </tbody>
+                </tbody>  
               </table>
             </div>
           )}

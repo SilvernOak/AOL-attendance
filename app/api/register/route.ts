@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import QRCode from 'qrcode';
 import { supabaseAdmin } from '@/lib/supabase';
+import { sendQrPassEmail } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -17,10 +18,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Verify the event exists
     const { data: event } = await supabaseAdmin
       .from('events')
-      .select('id')
+      .select('id, title')
       .eq('id', eventId)
       .maybeSingle();
 
@@ -28,7 +28,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
     }
 
-    // 2. Find or create the person by email, updating name & phone if they already exist
     const { data: existingPerson } = await supabaseAdmin
       .from('people')
       .select('id, full_name, phone, email')
@@ -62,7 +61,6 @@ export async function POST(request: Request) {
       person = created;
     }
 
-    // 3. Link person to event if not already registered
     const { data: existingReg } = await supabaseAdmin
       .from('registrations')
       .select('person_id')
@@ -80,11 +78,19 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4. Generate QR pass encoding their personId
-    const qrDataUrl = await QRCode.toDataURL(person.id, {
-      width: 300,
-      margin: 2,
-    });
+    const origin = new URL(request.url).origin;
+    const passUrl = `${origin}/pass/${event.id}/${person.id}`;
+
+    const [qrDataUrl, emailSent] = await Promise.all([
+      QRCode.toDataURL(person.id, { width: 300, margin: 2 }),
+      sendQrPassEmail({
+        to: person.email,
+        fullName: person.full_name,
+        eventTitle: event.title,
+        personId: person.id,
+        passUrl,
+      }),
+    ]);
 
     return NextResponse.json({
       personId: person.id,
@@ -92,6 +98,7 @@ export async function POST(request: Request) {
       phone: person.phone,
       email: person.email,
       qrDataUrl,
+      emailSent,
     });
   } catch {
     return NextResponse.json({ error: 'Server error.' }, { status: 500 });
