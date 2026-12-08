@@ -11,12 +11,10 @@ body {
 
 /* Soft dawn-sky ambient background (lavender + warm sunrise) */
 .aol-bg {
-  background-color: #fcfaff;
+  background-color: #f8f5ff;
   background-image:
-    radial-gradient(at 0% 0%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
-    radial-gradient(at 100% 0%, rgba(251, 146, 60, 0.20) 0px, transparent 46%),
-    radial-gradient(at 85% 95%, rgba(196, 181, 253, 0.22) 0px, transparent 48%),
-    radial-gradient(at 15% 100%, rgba(253, 224, 71, 0.14) 0px, transparent 45%);
+    radial-gradient(at 92% 6%, rgba(251, 146, 60, 0.14) 0px, transparent 42%),
+    linear-gradient(180deg, #ece5ff 0%, #f5f1ff 42%, #fcfaff 78%, #fffcf9 100%);
   background-attachment: fixed;
 }
 
